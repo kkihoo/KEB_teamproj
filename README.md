@@ -21,14 +21,14 @@ YOLO supplies the digits. The Hangul letter also comes from YOLO, and PaddleOCR 
 
 ## Choosing the detector
 
-We fine-tuned YOLOv8 and YOLOv10 models for 300 epochs each. The medium models produced duplicate detections, so the choice came down to the two small ones.
+We fine-tuned YOLOv8 and YOLOv10 models for 300 epochs each. The medium models produced duplicate detections. The table compares the two small ones.
 
 | Model | mAP50 | mAP50-95 |
 | --- | --- | --- |
 | YOLOv8s | 0.994 | 0.825 |
 | YOLOv10s | 0.993 | 0.822 |
 
-These are averages over ten digits and the plate, measured on 115 validation images. The scores are nearly equal, but on the tilted plate below YOLOv8s missed the 6 and YOLOv10s found every digit. We chose YOLOv10s.
+These are averages over ten digits and the plate, measured on 115 validation images. The scores are nearly equal. On the tilted plate below, YOLOv8s missed the 6 and YOLOv10s found every digit. The project used YOLOv10s.
 
 | YOLOv8s | YOLOv10s |
 | --- | --- |
@@ -78,7 +78,6 @@ src/recognize.py      final version
 src/recognize_v1.py   first version with fine-tuned PP-OCRv3
 src/train.py          YOLO training (validate.py and predict.py are next to it)
 notebooks/            YOLOv10s training on Colab
-docs/                 project report and slides (Korean)
 ```
 
 ## Limits
@@ -86,4 +85,3 @@ docs/                 project report and slides (Korean)
 - We did not record the accuracy of the final version. The mAP values above are for the detector without Hangul classes.
 - The detector has no class for 허, 배, 바, 사, 아, or 자, so rental, delivery, and commercial plates can depend on the raw OCR text.
 - Images of about 400 × 400 pixels or smaller were hard to read.
-- The report gives 0.8253 as the YOLOv10s mAP50-95. Its table was copied one row off, and the 0.822 here is the validator's own output.
